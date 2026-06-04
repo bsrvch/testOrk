@@ -1,0 +1,83 @@
+0 verbose cli /usr/bin/node /usr/bin/npm
+1 info using npm@9.2.0
+2 info using node@v20.19.2
+3 timing npm:load:whichnode Completed in 1ms
+4 timing config:load:defaults Completed in 3ms
+5 timing config:load:file:/usr/share/nodejs/npm/npmrc Completed in 10ms
+6 timing config:load:builtin Completed in 11ms
+7 timing config:load:cli Completed in 4ms
+8 timing config:load:env Completed in 1ms
+9 timing config:load:file:/workspace/.npmrc Completed in 0ms
+10 timing config:load:project Completed in 3ms
+11 timing config:load:file:/.npmrc Completed in 1ms
+12 timing config:load:user Completed in 1ms
+13 timing config:load:file:/etc/npmrc Completed in 1ms
+14 timing config:load:global Completed in 1ms
+15 timing config:load:setEnvs Completed in 2ms
+16 timing config:load Completed in 26ms
+17 timing npm:load:configload Completed in 26ms
+18 timing npm:load:mkdirpcache Completed in 0ms
+19 timing npm:load:mkdirplogs Completed in 1ms
+20 verbose title npm install
+21 verbose argv "install" "--cache" "./.npm-cache"
+22 timing npm:load:setTitle Completed in 1ms
+23 timing config:load:flatten Completed in 6ms
+24 timing npm:load:display Completed in 8ms
+25 verbose logfile logs-max:10 dir:/workspace/.npm-cache/_logs/2026-06-04T13_48_26_023Z-
+26 verbose logfile /workspace/.npm-cache/_logs/2026-06-04T13_48_26_023Z-debug-0.log
+27 timing npm:load:logFile Completed in 18ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 56ms
+31 silly logfile done cleaning log files
+32 timing config:load:flatten Completed in 1ms
+33 timing arborist:ctor Completed in 2ms
+34 timing arborist:ctor Completed in 0ms
+35 timing idealTree:init Completed in 47ms
+36 timing idealTree:userRequests Completed in 1ms
+37 silly idealTree buildDeps
+38 silly fetch manifest @vitejs/plugin-react@latest
+39 silly fetch manifest typescript@latest
+40 silly fetch manifest vite@latest
+41 silly fetch manifest react@latest
+42 silly fetch manifest react-dom@latest
+43 silly placeDep ROOT @vitejs/plugin-react@ OK for: coffee-house-landing@0.1.0 want: latest
+44 silly placeDep ROOT react@ OK for: coffee-house-landing@0.1.0 want: latest
+45 silly placeDep ROOT react-dom@ OK for: coffee-house-landing@0.1.0 want: latest
+46 silly placeDep ROOT typescript@ OK for: coffee-house-landing@0.1.0 want: latest
+47 silly placeDep ROOT vite@ OK for: coffee-house-landing@0.1.0 want: latest
+48 timing idealTree:#root Completed in 350452ms
+49 timing idealTree:node_modules/@vitejs/plugin-react Completed in 0ms
+50 timing idealTree:node_modules/react Completed in 0ms
+51 timing idealTree:node_modules/react-dom Completed in 0ms
+52 timing idealTree:node_modules/typescript Completed in 0ms
+53 timing idealTree:node_modules/vite Completed in 0ms
+54 timing idealTree:buildDeps Completed in 350454ms
+55 timing idealTree:fixDepFlags Completed in 1ms
+56 timing idealTree Completed in 350504ms
+57 timing command:install Completed in 350515ms
+58 verbose type system
+59 verbose stack FetchError: request to https://registry.npmjs.org/@vitejs%2fplugin-react failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
+59 verbose stack     at ClientRequest.<anonymous> (/usr/share/nodejs/minipass-fetch/lib/index.js:130:14)
+59 verbose stack     at ClientRequest.emit (node:events:524:28)
+59 verbose stack     at emitErrorEvent (node:_http_client:101:11)
+59 verbose stack     at TLSSocket.socketErrorListener (node:_http_client:504:5)
+59 verbose stack     at TLSSocket.emit (node:events:536:35)
+59 verbose stack     at emitErrorNT (node:internal/streams/destroy:169:8)
+59 verbose stack     at emitErrorCloseNT (node:internal/streams/destroy:128:3)
+59 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+60 verbose cwd /workspace
+61 verbose Linux 6.16.7-100.fc41.x86_64
+62 verbose node v20.19.2
+63 verbose npm  v9.2.0
+64 error code EAI_AGAIN
+65 error syscall getaddrinfo
+66 error errno EAI_AGAIN
+67 error request to https://registry.npmjs.org/@vitejs%2fplugin-react failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
+68 verbose exit 1
+69 timing npm Completed in 350603ms
+70 verbose unfinished npm timer reify 1780580906110
+71 verbose unfinished npm timer reify:loadTrees 1780580906112
+72 verbose code 1
+73 error A complete log of this run can be found in:
+73 error     /workspace/.npm-cache/_logs/2026-06-04T13_48_26_023Z-debug-0.log
