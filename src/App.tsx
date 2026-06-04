@@ -12,6 +12,17 @@ type Feature = {
   text: string;
 };
 
+type GalleryItem = {
+  title: string;
+  caption: string;
+  modifier: string;
+};
+
+type VisitDetail = {
+  label: string;
+  value: string;
+};
+
 const menuItems: MenuItem[] = [
   {
     name: 'Bloom Flat White',
@@ -31,6 +42,12 @@ const menuItems: MenuItem[] = [
     price: '310 ₽',
     tag: 'V60',
   },
+  {
+    name: 'Pistachio Raf',
+    description: 'Нежный раф на сливках с фисташковой пастой и морской солью.',
+    price: '360 ₽',
+    tag: 'Сезон',
+  },
 ];
 
 const features: Feature[] = [
@@ -48,11 +65,39 @@ const features: Feature[] = [
   },
 ];
 
-const gallery = [
-  'Бариста готовит утренний эспрессо',
-  'Уютный зал кофейни с растениями',
-  'Авторский десерт и фильтр-кофе',
+const galleryItems: GalleryItem[] = [
+  {
+    title: 'Slow bar',
+    caption: 'Фильтр, V60 и аэропресс подбираем под настроение и вкус гостя.',
+    modifier: 'gallery-card--bar',
+  },
+  {
+    title: 'Уютный зал',
+    caption: 'Дерево, растения, тёплый свет и спокойная музыка без лишнего шума.',
+    modifier: 'gallery-card--space',
+  },
+  {
+    title: 'Десерты дня',
+    caption: 'Матча-чизкейк, миндальные круассаны и тарталетки с сезонными ягодами.',
+    modifier: 'gallery-card--dessert',
+  },
 ];
+
+const visitDetails: VisitDetail[] = [
+  { label: 'Адрес', value: 'Москва, Большая Никитская, 21' },
+  { label: 'Время', value: 'Ежедневно 07:30–22:00' },
+  { label: 'Телефон', value: '+7 999 123‑45‑67' },
+];
+
+function SectionHeading({ eyebrow, title, note }: { eyebrow: string; title: string; note?: string }) {
+  return (
+    <div className="section-heading">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {note ? <p className="section-note">{note}</p> : null}
+    </div>
+  );
+}
 
 export function App() {
   return (
@@ -63,18 +108,19 @@ export function App() {
           <span>Brew & Bloom</span>
         </a>
         <nav className="nav" aria-label="Разделы сайта">
-          <a href="#menu">Меню</a>
           <a href="#about">О нас</a>
+          <a href="#menu">Меню</a>
+          <a href="#space">Атмосфера</a>
           <a href="#visit">Контакты</a>
         </nav>
-        <a className="header-cta" href="#visit">Забронировать</a>
+        <a className="header-cta" href="tel:+79991234567">Позвонить</a>
       </header>
 
       <main id="top">
-        <section className="hero section">
+        <section className="hero section" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">Specialty coffee • Moscow</p>
-            <h1>Кофейня для спокойных утр, встреч и хороших идей.</h1>
+            <h1 id="hero-title">Кофейня для спокойных утр, встреч и хороших идей.</h1>
             <p className="hero-description">
               Brew & Bloom — камерное место с авторским кофе, свежей выпечкой и атмосферой,
               в которой хочется задержаться ещё на одну чашку.
@@ -99,8 +145,12 @@ export function App() {
             </div>
           </div>
 
-          <div className="hero-card" aria-label="Атмосфера кофейни">
-            <div className="cup-illustration">
+          <aside className="hero-card" aria-label="Атмосфера кофейни">
+            <div className="hero-card-topline">
+              <span>Reserve blend</span>
+              <span>Fresh roast</span>
+            </div>
+            <div className="cup-illustration" aria-hidden="true">
               <span className="steam steam-one" />
               <span className="steam steam-two" />
               <span className="steam steam-three" />
@@ -114,14 +164,15 @@ export function App() {
               <strong>Colombia La Pradera</strong>
               <p>Слива, какао, тростниковый сахар</p>
             </div>
-          </div>
+          </aside>
         </section>
 
-        <section className="section feature-grid" id="about" aria-labelledby="about-title">
-          <div className="section-heading">
-            <p className="eyebrow">Почему у нас хорошо</p>
-            <h2 id="about-title">Всё, что нужно для идеальной кофейной паузы</h2>
-          </div>
+        <section className="section" id="about" aria-labelledby="about-title">
+          <SectionHeading
+            eyebrow="Почему у нас хорошо"
+            title="Всё, что нужно для идеальной кофейной паузы"
+            note="Мы собрали кофе, десерты и пространство так, чтобы здесь было одинаково удобно работать, встречаться и отдыхать."
+          />
           <div className="cards-grid">
             {features.map((feature) => (
               <article className="info-card" key={feature.title}>
@@ -134,19 +185,23 @@ export function App() {
         </section>
 
         <section className="section menu-section" id="menu" aria-labelledby="menu-title">
-          <div className="section-heading section-heading-row">
-            <div>
-              <p className="eyebrow">Меню</p>
-              <h2 id="menu-title">Кофе, который хочется запомнить</h2>
-            </div>
-            <p className="section-note">Каждый напиток можно приготовить на растительном молоке.</p>
+          <div className="menu-intro">
+            <SectionHeading
+              eyebrow="Меню"
+              title="Любимые напитки гостей"
+              note="Цены указаны для среднего объёма. Любой напиток приготовим на альтернативном молоке."
+            />
+            <a className="button button-secondary" href="#visit">Забронировать стол</a>
           </div>
-          <div className="menu-list">
+
+          <div className="menu-list" aria-label="Популярные позиции меню">
             {menuItems.map((item) => (
               <article className="menu-item" key={item.name}>
                 <div>
-                  <span className="badge">{item.tag}</span>
-                  <h3>{item.name}</h3>
+                  <div className="menu-item-title">
+                    <h3>{item.name}</h3>
+                    <span>{item.tag}</span>
+                  </div>
                   <p>{item.description}</p>
                 </div>
                 <strong>{item.price}</strong>
@@ -155,16 +210,22 @@ export function App() {
           </div>
         </section>
 
-        <section className="section gallery-section" aria-labelledby="gallery-title">
-          <div className="section-heading">
-            <p className="eyebrow">Атмосфера</p>
-            <h2 id="gallery-title">Тёплый минимализм, живые растения и аромат свежего помола</h2>
-          </div>
+        <section className="section" id="space" aria-labelledby="space-title">
+          <SectionHeading
+            eyebrow="Атмосфера"
+            title="Место, куда приятно возвращаться"
+            note="Здесь можно начать день с фильтра, провести созвон, встретиться с друзьями или взять кофе с собой на прогулку."
+          />
           <div className="gallery-grid">
-            {gallery.map((caption, index) => (
-              <figure className={`gallery-card gallery-card-${index + 1}`} key={caption}>
-                <div className="gallery-art" aria-hidden="true" />
-                <figcaption>{caption}</figcaption>
+            {galleryItems.map((item) => (
+              <figure className={`gallery-card ${item.modifier}`} key={item.title}>
+                <div className="gallery-visual" aria-hidden="true">
+                  <span />
+                </div>
+                <figcaption>
+                  <strong>{item.title}</strong>
+                  {item.caption}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -173,20 +234,34 @@ export function App() {
         <section className="section visit-section" id="visit" aria-labelledby="visit-title">
           <div className="visit-card">
             <div>
-              <p className="eyebrow">Ждём вас</p>
-              <h2 id="visit-title">Приходите на Патриаршие или забронируйте столик</h2>
+              <p className="eyebrow">Контакты</p>
+              <h2 id="visit-title">Заглядывайте сегодня — мы уже греем кофемашину</h2>
               <p>
-                Москва, Малый Патриарший переулок, 8. Ежедневно с 07:30 до 22:00.
-                Для брони напишите нам или позвоните — подготовим любимый стол у окна.
+                Забронируем столик у окна, подскажем зерно домой или приготовим заказ с собой
+                к вашему приходу.
               </p>
+              <div className="contact-panel">
+                <a className="button button-primary" href="tel:+79991234567">Позвонить</a>
+                <a className="button button-secondary" href="mailto:hello@brewandbloom.cafe">Написать</a>
+              </div>
             </div>
-            <div className="contact-panel">
-              <a className="button button-primary" href="tel:+74951234567">+7 495 123‑45‑67</a>
-              <a className="button button-secondary" href="mailto:hello@brewbloom.ru">hello@brewbloom.ru</a>
+
+            <div className="visit-details" aria-label="Информация для посещения">
+              {visitDetails.map((detail) => (
+                <div key={detail.label}>
+                  <span>{detail.label}</span>
+                  <strong>{detail.value}</strong>
+                </div>
+              ))}
             </div>
           </div>
         </section>
       </main>
+
+      <footer className="footer">
+        <span>© 2026 Brew & Bloom</span>
+        <span>Specialty coffee, bakery & calm space</span>
+      </footer>
     </div>
   );
 }
